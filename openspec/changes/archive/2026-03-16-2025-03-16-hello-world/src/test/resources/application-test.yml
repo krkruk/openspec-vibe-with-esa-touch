@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: hello-world-test
+
+server:
+  port: 0  # Random port for tests
+
+logging:
+  level:
+    root: WARN
+    com.helloworld: DEBUG

@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2025-03-16
+title: Hello World Software System
+description: A simple Java application that prints "Hello World" and exposes a REST endpoint

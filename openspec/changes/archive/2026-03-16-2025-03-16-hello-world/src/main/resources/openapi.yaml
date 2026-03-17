@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Hello World API
+  version: 1.0.0
+  description: Simple REST API for Hello World demonstration
+  contact:
+    name: ESA Software Spec
+    email: support@esa.example.com
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+  - url: http://localhost:{port}
+    description: Configurable port
+    variables:
+      port:
+        default: '8080'
+        description: Server port number
+
+paths:
+  /hello-world:
+    get:
+      operationId: getHelloWorld
+      summary: Get Hello World message
+      description: Returns a simple Hello World message
+      tags:
+        - Greeting
+      responses:
+        '200':
+          description: Successful response
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Hello World"
+              examples:
+                default:
+                  value: "Hello World"
+        '405':
+          description: Method not allowed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Method not allowed"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Internal server error"
+
+tags:
+  - name: Greeting
+    description: Greeting operations
